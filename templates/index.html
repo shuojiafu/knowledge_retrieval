@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infrastructure Knowledge Retrieval System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Infrastructure Knowledge Retrieval System</h1>
+                <p class="subtitle">Dam Electrical Project Database Query Interface</p>
+                <div class="mode-badge">
+                    <span class="badge {{ 'badge-public' if mode == 'Public' else 'badge-local' }}">
+                        {{ mode }} Mode
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Statistics Dashboard -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="total-queries">0</div>
+                    <div class="stat-label">Total Queries</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="successful-queries">0</div>
+                    <div class="stat-label">Successful</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="failed-queries">0</div>
+                    <div class="stat-label">Failed</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Query History -->
+        <section class="history-section">
+            <div class="history-card">
+                <h2>Recent Queries</h2>
+                <div id="history-list" class="history-list">
+                    <p class="no-history">No queries yet. Try asking a question!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Query Interface -->
+        <section class="query-section">
+            <div class="query-card">
+                <h2>Ask a Question</h2>
+                <p class="hint">Try: "How many delay days are in each phase?" or "Show progress for each work package"</p>
+
+                <form id="query-form">
+                    <div class="form-group">
+                        <textarea
+                            id="query-input"
+                            placeholder="Enter your question in natural language..."
+                            rows="3"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="options-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="include-fact-check" checked>
+                            <span>Include Fact-Checking</span>
+                        </label>
+                    </div>
+
+                    <div class="response-mode-group">
+                        <label class="mode-label">Response Mode:</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="response-mode" value="concise" checked>
+                                <span>Concise - Direct answer only</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="response-mode" value="full">
+                                <span>Full - Answer with all associated context</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="submit-btn">
+                        <span class="btn-text">Execute Query</span>
+                        <span class="loader" style="display: none;"></span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="results-section" style="display: none;">
+            <div class="results-card">
+                <!-- Summary Section -->
+                <div class="summary-section">
+                    <h3>Summary</h3>
+                    <div class="summary-content">
+                        <p id="summary-text"></p>
+                    </div>
+                </div>
+
+                <!-- Data Table (Results) -->
+                <div class="table-section">
+                    <h3>Results (<span id="result-count">0</span> rows)</h3>
+                    <div class="table-container">
+                        <table id="results-table">
+                            <thead id="table-head"></thead>
+                            <tbody id="table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Source Information -->
+                <div class="source-section">
+                    <h3>Data Source</h3>
+                    <div class="source-content">
+                        <div class="source-item">
+                            <strong>Database:</strong> <span id="source-database">dam_electrical_logs.db</span>
+                        </div>
+                        <div class="source-item">
+                            <strong>Tables Used:</strong> <span id="source-tables"></span>
+                        </div>
+                        <div class="source-item">
+                            <strong>Records Retrieved:</strong> <span id="source-records"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SQL Query Display -->
+                <div class="sql-section">
+                    <h3>Generated SQL Query</h3>
+                    <pre id="sql-display"></pre>
+                </div>
+
+                <!-- Fact Check Results -->
+                <div class="fact-check-section" id="fact-check-section" style="display: none;">
+                    <h3>Fact-Check Results</h3>
+                    <div class="fact-check-content">
+                        <div class="confidence-meter">
+                            <div class="confidence-label">Confidence Score</div>
+                            <div class="confidence-bar-container">
+                                <div class="confidence-bar" id="confidence-bar"></div>
+                                <span class="confidence-text" id="confidence-text">0%</span>
+                            </div>
+                        </div>
+                        <div class="checks-info">
+                            <span id="checks-passed">0</span> / <span id="checks-total">0</span> checks passed
+                        </div>
+                        <div id="issues-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Error Display -->
+        <section class="error-section" id="error-section" style="display: none;">
+            <div class="error-card">
+                <h3>Error</h3>
+                <p id="error-message"></p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by Azure OpenAI (GPT-4.1) | Natural Language to SQL | SQLite Database</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

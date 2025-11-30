@@ -1,0 +1,26 @@
+# Core Requirements for Web UI
+flask>=3.0.0
+
+# Azure OpenAI Integration (Required for intelligent queries)
+openai>=1.0.0
+python-dotenv>=1.0.0
+
+# Note: Python 3.7+ with standard library provides:
+# - sqlite3 (database)
+# - statistics (analysis)
+# - json, re, datetime, dataclasses (utilities)
+
+# Optional packages for enhanced functionality:
+
+# For enhanced statistical analysis (optional)
+# pandas>=2.0.0
+# numpy>=1.24.0
+# scipy>=1.10.0
+
+# For visualization (optional)
+# matplotlib>=3.7.0
+# seaborn>=0.12.0
+
+# For testing (optional)
+# pytest>=7.4.0
+# pytest-cov>=4.1.0
