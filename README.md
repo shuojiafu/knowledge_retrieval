@@ -64,11 +64,29 @@ Result: 8 columns (delay reason, stakeholder, organization, phase, work package,
 ### Display
 
 Results show in this order:
-1. **Summary** - Brief overview of what was found
+1. **AI-Powered Summary** - Intelligent answer to your question based on the actual data
 2. **Results Table** - The actual data
 3. **Data Source** - Which database tables were queried
 4. **SQL Query** - The generated SQL
 5. **Fact Check** - Confidence score (if enabled)
+
+**New Feature:** The summary is now AI-generated to directly answer your question using the query results, not just describe the table structure!
+
+### AI-Powered Summaries (NEW!)
+
+The system now uses Azure OpenAI to generate intelligent, comprehensive summaries that directly answer your question:
+
+**Example:**
+- **Question:** "What are the main reasons for delay?"
+- **Table shows:** 5 rows with delay reasons and counts
+- **Old summary:** "The analysis found 5 results with the following fields: issue_resolution_notes, occurrence_count..."
+- **NEW AI summary:** "The main reasons for delay are unexpected equipment fault (9 occurrences) and late delivery from supplier, which appears in three instances with 9, 8, and 8 occurrences respectively, totaling 25 occurrences. Another significant reason is test procedure not approved, with 8 occurrences."
+
+**Benefits:**
+- Answers your actual question instead of describing the table
+- Includes all important details from the data (counts, patterns, totals)
+- Adapts to concise or full mode
+- Falls back to rule-based summaries if AI is unavailable
 
 ### Fact-Checking
 
